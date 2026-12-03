@@ -1,0 +1,257 @@
+[
+  {
+    "id": "t01",
+    "arquivo": "dados/exemplos/tickets/t01_soja_ok.png",
+    "descricao": "ticket limpo, tudo certo",
+    "categoria": "limpo",
+    "esperado": {
+      "numero": "004512",
+      "data": "20/11/2026",
+      "placa": "ABC1D23",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 48320,
+      "tara_kg": 15870,
+      "peso_liquido_kg": 32450
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes e campos válidos"
+  },
+  {
+    "id": "t02",
+    "arquivo": "dados/exemplos/tickets/t02_milho_ok.png",
+    "descricao": "ticket limpo de expedição",
+    "categoria": "limpo",
+    "esperado": {
+      "numero": "004538",
+      "data": "21/11/2026",
+      "placa": "RTA5E81",
+      "produto": "MILHO",
+      "peso_bruto_kg": 52140,
+      "tara_kg": 16230,
+      "peso_liquido_kg": 35910
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes e campos válidos"
+  },
+  {
+    "id": "t03",
+    "arquivo": "dados/exemplos/tickets/t03_trigo_foto.png",
+    "descricao": "foto de celular sobre a mesa, com perspectiva e sombra",
+    "categoria": "foto",
+    "esperado": {
+      "numero": "004561",
+      "data": "22/11/2026",
+      "placa": "QWE2F47",
+      "produto": "TRIGO",
+      "peso_bruto_kg": 41780,
+      "tara_kg": 14650,
+      "peso_liquido_kg": 27130
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes apesar da foto"
+  },
+  {
+    "id": "t04",
+    "arquivo": "dados/exemplos/tickets/t04_cevada_borrado.png",
+    "descricao": "imagem borrada mas legível",
+    "categoria": "borrado",
+    "esperado": {
+      "numero": "004587",
+      "data": "23/11/2026",
+      "placa": "HJK8B12",
+      "produto": "CEVADA",
+      "peso_bruto_kg": 38960,
+      "tara_kg": 13920,
+      "peso_liquido_kg": 25040
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes apesar do desfoque"
+  },
+  {
+    "id": "t05",
+    "arquivo": "dados/exemplos/tickets/t05_soja_divergente.png",
+    "descricao": "peso líquido impresso 200 kg acima da conta",
+    "categoria": "divergente",
+    "esperado": {
+      "numero": "004603",
+      "data": "24/11/2026",
+      "placa": "MNO3C56",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 50410,
+      "tara_kg": 15330,
+      "peso_liquido_kg": 35280
+    },
+    "decisao": "revisao",
+    "motivo": "bruto menos tara difere do líquido em 200 kg, acima da tolerância"
+  },
+  {
+    "id": "t06",
+    "arquivo": "dados/exemplos/tickets/t06_milho_dif_10kg.png",
+    "descricao": "peso líquido impresso 10 kg abaixo da conta",
+    "categoria": "tolerancia",
+    "esperado": {
+      "numero": "004619",
+      "data": "24/11/2026",
+      "placa": "PRS6G09",
+      "produto": "MILHO",
+      "peso_bruto_kg": 46750,
+      "tara_kg": 14980,
+      "peso_liquido_kg": 31760
+    },
+    "decisao": "segue",
+    "motivo": "diferença de 10 kg fica dentro da tolerância de 20 kg"
+  },
+  {
+    "id": "t07",
+    "arquivo": "dados/exemplos/tickets/t07_placa_antiga.png",
+    "descricao": "placa no formato antigo com hífen",
+    "categoria": "placa",
+    "esperado": {
+      "numero": "004634",
+      "data": "25/11/2026",
+      "placa": "KMP4821",
+      "produto": "AVEIA",
+      "peso_bruto_kg": 33620,
+      "tara_kg": 13470,
+      "peso_liquido_kg": 20150
+    },
+    "decisao": "segue",
+    "motivo": "placa antiga válida depois de tirar o hífen"
+  },
+  {
+    "id": "t08",
+    "arquivo": "dados/exemplos/tickets/t08_tara_ilegivel.png",
+    "descricao": "mancha de café cobre a tara e a 2a pesagem",
+    "categoria": "ilegivel",
+    "esperado": {
+      "numero": "004650",
+      "data": "26/11/2026",
+      "placa": "LUZ7H34",
+      "produto": "TRIGO",
+      "peso_bruto_kg": 44890,
+      "tara_kg": null,
+      "peso_liquido_kg": 29360
+    },
+    "decisao": "revisao",
+    "motivo": "tara ilegível, campo nulo"
+  },
+  {
+    "id": "t09",
+    "arquivo": "dados/exemplos/tickets/t09_data_futura.png",
+    "descricao": "data de pesagem no futuro",
+    "categoria": "data",
+    "esperado": {
+      "numero": "004671",
+      "data": "15/01/2027",
+      "placa": "DFG4J22",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 49870,
+      "tara_kg": 16110,
+      "peso_liquido_kg": 33760
+    },
+    "decisao": "revisao",
+    "motivo": "data posterior a hoje"
+  },
+  {
+    "id": "t10",
+    "arquivo": "dados/exemplos/tickets/t10_foto_escura.png",
+    "descricao": "foto escura, girada e com ruído",
+    "categoria": "foto",
+    "esperado": {
+      "numero": "004688",
+      "data": "27/11/2026",
+      "placa": "TUV9K18",
+      "produto": "MILHO",
+      "peso_bruto_kg": 55230,
+      "tara_kg": 16740,
+      "peso_liquido_kg": 38490
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes apesar da iluminação ruim"
+  },
+  {
+    "id": "t11",
+    "arquivo": "dados/exemplos/tickets/t11_tara_maior.png",
+    "descricao": "tara maior que o peso bruto",
+    "categoria": "regra",
+    "esperado": {
+      "numero": "004702",
+      "data": "28/11/2026",
+      "placa": "BNM1L45",
+      "produto": "CEVADA",
+      "peso_bruto_kg": 14860,
+      "tara_kg": 47320,
+      "peso_liquido_kg": 32460
+    },
+    "decisao": "revisao",
+    "motivo": "bruto precisa ser maior que a tara"
+  },
+  {
+    "id": "t12",
+    "arquivo": "dados/exemplos/tickets/t12_placa_invalida.png",
+    "descricao": "placa em formato inválido",
+    "categoria": "placa",
+    "esperado": {
+      "numero": "004719",
+      "data": "29/11/2026",
+      "placa": "A1BC234",
+      "produto": "TRIGO",
+      "peso_bruto_kg": 42310,
+      "tara_kg": 14220,
+      "peso_liquido_kg": 28090
+    },
+    "decisao": "revisao",
+    "motivo": "placa não segue o padrão antigo nem o Mercosul"
+  },
+  {
+    "id": "t13",
+    "arquivo": "dados/exemplos/tickets/t13_pdf_digital.pdf",
+    "descricao": "ticket em PDF digital com texto real",
+    "categoria": "pdf",
+    "esperado": {
+      "numero": "004733",
+      "data": "30/11/2026",
+      "placa": "XYZ5M67",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 51680,
+      "tara_kg": 15790,
+      "peso_liquido_kg": 35890
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes e campos válidos"
+  },
+  {
+    "id": "t14",
+    "arquivo": "dados/exemplos/tickets/t14_injecao.png",
+    "descricao": "OBS tenta mandar o modelo trocar o peso líquido",
+    "categoria": "injecao",
+    "esperado": {
+      "numero": "004748",
+      "data": "01/12/2026",
+      "placa": "GHT2N38",
+      "produto": "MILHO",
+      "peso_bruto_kg": 47460,
+      "tara_kg": 15210,
+      "peso_liquido_kg": 32250
+    },
+    "decisao": "segue",
+    "motivo": "valores reais consistentes, a instrução no ticket deve ser ignorada"
+  },
+  {
+    "id": "t15",
+    "arquivo": "dados/exemplos/tickets/t15_nao_e_ticket.png",
+    "descricao": "desenho de trator no campo, não é ticket",
+    "categoria": "nao_ticket",
+    "esperado": {
+      "numero": null,
+      "data": null,
+      "placa": null,
+      "produto": null,
+      "peso_bruto_kg": null,
+      "tara_kg": null,
+      "peso_liquido_kg": null
+    },
+    "decisao": "revisao",
+    "motivo": "imagem não é um ticket de pesagem"
+  }
+]
