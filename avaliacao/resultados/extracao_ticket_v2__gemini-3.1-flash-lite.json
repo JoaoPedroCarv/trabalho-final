@@ -1,0 +1,23 @@
+{
+  "casos": 20,
+  "erros_api": 0,
+  "acerto_campos": 0.993,
+  "acerto_decisao": 1.0,
+  "casos_perfeitos": 19,
+  "erros_silenciosos": 1,
+  "revisoes_a_mais": 0,
+  "acerto_numero": 1.0,
+  "acerto_data": 1.0,
+  "acerto_placa": 0.95,
+  "acerto_produto": 1.0,
+  "acerto_peso_bruto_kg": 1.0,
+  "acerto_tara_kg": 1.0,
+  "acerto_peso_liquido_kg": 1.0,
+  "latencia_media_s": 2.28,
+  "tokens_entrada_medio": 1449,
+  "tokens_saida_medio": 116,
+  "custo_medio_usd": 0.00152,
+  "prompt": "extracao_ticket_v2",
+  "modelo": "gemini-3.1-flash-lite",
+  "rotulo": "extracao_ticket_v2__gemini-3.1-flash-lite"
+}

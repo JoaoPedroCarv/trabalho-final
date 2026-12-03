@@ -30,6 +30,9 @@ def conferir(ticket: TicketPesagem, hoje: datetime | None = None) -> list[str]:
     if len(faltando) == len(CAMPOS):
         return ["nenhum campo de ticket foi encontrado: a imagem parece não ser um ticket de pesagem"]
     problemas = [f"campo não lido: {nome}" for nome in faltando]
+    duvidosos = [CAMPOS[c] for c in ticket.campos_duvidosos if c in CAMPOS and valores[c] is not None]
+    if duvidosos:
+        problemas.append(f"leitura duvidosa, confira na imagem: {', '.join(duvidosos)}")
 
     if ticket.placa and not (PLACA_ANTIGA.match(ticket.placa) or PLACA_MERCOSUL.match(ticket.placa)):
         problemas.append(f"placa {ticket.placa} fora do padrão (ABC1234 ou ABC1D23)")

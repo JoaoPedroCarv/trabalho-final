@@ -24,6 +24,10 @@ class TicketPesagem(BaseModel):
                                 validation_alias=AliasChoices("tara_kg", "tara"))
     peso_liquido_kg: int | None = Field(description="peso líquido em quilos, número inteiro",
                                         validation_alias=AliasChoices("peso_liquido_kg", "peso_liquido", "liquido"))
+    # Versão 2: o modelo aponta o que leu com dúvida, e a regra manda o ticket para revisão (src/validacao.py)
+    campos_duvidosos: list[str] = Field(default_factory=list,
+                                        description="nomes dos campos lidos com dúvida, por exemplo ['placa']; "
+                                                    "lista vazia quando tudo foi lido com segurança")
 
     @field_validator("peso_bruto_kg", "tara_kg", "peso_liquido_kg", mode="before")
     @classmethod
@@ -70,6 +74,14 @@ class TicketPesagem(BaseModel):
         else:
             return None
         return f"{int(dia):02d}/{int(mes):02d}/{ano}"
+
+    @field_validator("campos_duvidosos", mode="before")
+    @classmethod
+    def lista_de_campos(cls, valor):
+        """Aceita null ou um texto solto e devolve sempre uma lista."""
+        if not valor:
+            return []
+        return [valor] if isinstance(valor, str) else list(valor)
 
     @field_validator("numero", "produto", mode="before")
     @classmethod

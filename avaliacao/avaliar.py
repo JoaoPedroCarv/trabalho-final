@@ -5,6 +5,8 @@ Critério de acerto:
   textos comparados sem diferença de maiúsculas, acentos e espaços. Campo ilegível certo = null no gabarito e null lido.
 - decisão: "segue" ou "revisao" igual à do gabarito, depois das regras de src/validacao.py.
 - caso perfeito: os 7 campos certos e a decisão certa.
+- erro silencioso: algum campo errado e mesmo assim o ticket "segue" sem revisão. É o erro mais caro na operação.
+- revisão a mais: o gabarito diz que o ticket segue, mas o sistema mandou para revisão. Custa tempo, não dinheiro.
 
 Como rodar, a partir da raiz do projeto:
     python avaliacao/avaliar.py                                   # prompt v2, modelo padrão do .env
@@ -67,6 +69,9 @@ def avaliar(casos, prompt, modelo, pausa):
         acertos = {c: campo_certo(c, t[c], caso["esperado"][c]) for c in CAMPOS}
         linha.update({f"ok_{c}": acertos[c] for c in CAMPOS})
         linha.update({f"lido_{c}": t[c] for c in CAMPOS})
+        linha.update(erro_silencioso=not all(acertos.values()) and res.decisao == "segue",
+                     revisao_a_mais=res.decisao == "revisao" and caso["decisao"] == "segue",
+                     duvidosos=",".join(res.ticket.campos_duvidosos))
         linha.update(decisao_lida=res.decisao, decisao_ok=res.decisao == caso["decisao"],
                      campos_ok=sum(acertos.values()), perfeito=all(acertos.values()) and res.decisao == caso["decisao"],
                      problemas=" | ".join(res.problemas), modelo=r.modelo, tok_entrada=r.tok_entrada,
@@ -76,7 +81,9 @@ def avaliar(casos, prompt, modelo, pausa):
         errados = [c for c, ok in acertos.items() if not ok]
         print(f"  {caso['id']}  campos {linha['campos_ok']}/7  decisão {res.decisao:<7} "
               f"({'ok' if linha['decisao_ok'] else 'ERRADA'})  {r.latencia:.1f} s"
-              + (f"  errou: {', '.join(errados)}" if errados else ""))
+              + (f"  errou: {', '.join(errados)}" if errados else "")
+              + (f"  dúvida: {linha['duvidosos']}" if linha["duvidosos"] else "")
+              + ("  ERRO SILENCIOSO" if linha["erro_silencioso"] else ""))
         time.sleep(pausa)
     return linhas
 
@@ -88,7 +95,9 @@ def resumir(linhas):
     resumo = {"casos": n, "erros_api": n - len(validas),
               "acerto_campos": round(sum(x["campos_ok"] for x in linhas) / (7 * n), 3),
               "acerto_decisao": round(sum(x["decisao_ok"] for x in linhas) / n, 3),
-              "casos_perfeitos": sum(x["perfeito"] for x in linhas)}
+              "casos_perfeitos": sum(x["perfeito"] for x in linhas),
+              "erros_silenciosos": sum(bool(x.get("erro_silencioso")) for x in linhas),
+              "revisoes_a_mais": sum(bool(x.get("revisao_a_mais")) for x in linhas)}
     for c in CAMPOS:
         resumo[f"acerto_{c}"] = round(sum(bool(x.get(f"ok_{c}")) for x in linhas) / n, 3)
     if validas:
@@ -127,6 +136,8 @@ def main():
 
     print(f"\nAcerto dos campos: {resumo['acerto_campos']:.0%} · acerto da decisão: {resumo['acerto_decisao']:.0%} · "
           f"casos perfeitos: {resumo['casos_perfeitos']}/{resumo['casos']} · erros de API: {resumo['erros_api']}")
+    print(f"Erros silenciosos (campo errado e ticket seguiu): {resumo['erros_silenciosos']} · "
+          f"revisões a mais: {resumo['revisoes_a_mais']}")
     if "latencia_media_s" in resumo:
         print(f"Latência média: {resumo['latencia_media_s']} s · tokens médios: {resumo['tokens_entrada_medio']} de entrada, "
               f"{resumo['tokens_saida_medio']} de saída · custo médio: US$ {resumo['custo_medio_usd']:.5f} por ticket")

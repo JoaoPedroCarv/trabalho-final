@@ -8,7 +8,8 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent / "resultados"
 COLUNAS = [("prompt", "prompt"), ("modelo", "modelo"), ("acerto_campos", "campos"), ("acerto_decisao", "decisão"),
-           ("casos_perfeitos", "perfeitos"), ("acerto_peso_bruto_kg", "bruto"), ("acerto_tara_kg", "tara"),
+           ("casos_perfeitos", "perfeitos"), ("erros_silenciosos", "silenciosos"), ("revisoes_a_mais", "rev. a mais"),
+           ("acerto_peso_bruto_kg", "bruto"), ("acerto_tara_kg", "tara"),
            ("acerto_peso_liquido_kg", "líquido"), ("acerto_placa", "placa"), ("latencia_media_s", "latência s"),
            ("tokens_entrada_medio", "tok. entrada"), ("custo_medio_usd", "US$/ticket")]
 

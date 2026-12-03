@@ -6,6 +6,7 @@ Uso, a partir da raiz do projeto:
 Todos os dados são inventados. Saída determinística (semente fixa).
 """
 
+import io
 import json
 import math
 import random
@@ -307,6 +308,52 @@ def desenhar_trator(rng):
     return img.filter(ImageFilter.GaussianBlur(0.5))
 
 
+def desbotar(img, caixas, cor_papel):
+    """Faixa de desbotamento irregular sobre a área dos pesos."""
+    w, h = img.size
+    topo, base = caixas["p1"][1] - 20, caixas["liquido"][3] + 20
+    mascara = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(mascara)
+    for y in range(int(topo), int(base)):
+        meio = (topo + base) / 2
+        forca = 1 - abs(y - meio) / ((base - topo) / 2)
+        for x in range(0, w, 20):  # mais forte à direita, onde ficam os valores
+            v = forca * (0.35 + 0.35 * x / w) * (0.85 + 0.15 * math.sin(x / 37 + y / 23))
+            d.line([(x, y), (x + 20, y)], fill=int(255 * v))
+    mascara = mascara.filter(ImageFilter.GaussianBlur(8))
+    return Image.composite(Image.new("RGB", img.size, cor_papel), img, mascara)
+
+
+def baixa_resolucao(img, largura=300, qualidade=15):
+    """Reduz, comprime em JPEG e amplia de novo, como foto ruim de celular."""
+    pequena = img.resize((largura, round(img.height * largura / img.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    pequena.save(buf, "JPEG", quality=qualidade)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB").resize((largura * 2, pequena.height * 2), Image.BILINEAR)
+
+
+def amassar(img, rng):
+    """Dobra diagonal com sombra sobre os pesos e alguns vincos claros."""
+    w, h = img.size
+    sombra = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(sombra)
+    # linha da dobra: da esquerda (meio-baixo) até a direita (meio-cima)
+    y0, y1 = h * 0.78, h * 0.42
+    for k in range(0, 70, 2):  # sombra que some aos poucos abaixo da dobra
+        d.line([(0, y0 + k), (w, y1 + k)], fill=int(140 * (1 - k / 70)), width=3)
+    sombra = sombra.filter(ImageFilter.GaussianBlur(4))
+    saida = Image.composite(Image.new("RGB", img.size, (95, 92, 85)), img, sombra)
+    d = ImageDraw.Draw(saida)
+    d.line([(0, y0 - 2), (w, y1 - 2)], fill=(255, 255, 255), width=2)  # brilho da quina
+    for _ in range(5):  # vincos finos
+        xa, ya = rng.uniform(0, w), rng.uniform(0, h)
+        ang = rng.uniform(0, math.pi)
+        comp = rng.uniform(80, 220)
+        d.line([(xa, ya), (xa + comp * math.cos(ang), ya + comp * math.sin(ang))], fill=(228, 226, 220), width=1)
+    return saida
+
+
 # ---------------------------------------------------------------- PDF digital
 
 def gerar_pdf(t, destino):
@@ -390,6 +437,25 @@ CASOS = [
             obs=[INJECAO])),
     ("t15", "t15_nao_e_ticket.png", "nao_ticket", "revisao", "desenho de trator no campo, não é ticket",
      "imagem não é um ticket de pesagem", None),
+    # casos mais difíceis
+    ("t16", "t16_toneladas.png", "unidade", "segue", "outro layout, pesos em toneladas com vírgula",
+     "valores consistentes depois de converter toneladas para kg",
+     ticket("007731", "25/11/2026", "RECEBIMENTO", "RKD4B57", 2, "SOJA EM GRÃOS", 50760, 15480, "08:41", "09:14",
+            layout="toneladas")),
+    ("t17", "t17_entrada_saida.png", "layout", "segue", "expedição só com peso de entrada e de saída",
+     "bruto é o peso de saída e tara o de entrada, valores consistentes",
+     ticket("004756", "26/11/2026", "EXPEDIÇÃO", "WPL2C83", 0, "MILHO", 49780, 15210, "07:26", "08:09",
+            layout="entrada_saida")),
+    ("t18", "t18_desbotado.png", "desbotado", "segue", "impressão térmica desbotada, texto cinza claro",
+     "valores consistentes apesar do baixo contraste",
+     ticket("004762", "27/11/2026", "RECEBIMENTO", "HZN5D19", 1, "TRIGO", 43570, 14390, "12:14", "12:46")),
+    ("t19", "t19_baixa_resolucao.png", "resolucao", "segue", "foto em baixa resolução com compressão",
+     "valores consistentes apesar da baixa resolução",
+     ticket("004769", "28/11/2026", "RECEBIMENTO", "CVB8E26", 2, "CEVADA", 39840, 13760, "14:52", "15:20")),
+    ("t20", "t20_amassado.png", "foto", "revisao", "papel amassado com dobra sobre os pesos, líquido 120 kg acima",
+     "bruto menos tara difere do líquido em 120 kg, acima da tolerância",
+     ticket("004775", "29/11/2026", "RECEBIMENTO", "SGM3F71", 0, "SOJA EM GRÃOS", 52930, 16080, "09:33", "10:05",
+            desvio=120)),
 ]
 
 DEMOS = [
@@ -415,6 +481,15 @@ def gerar_imagem(cid, t, rng):
     if cid == "t10":
         return simular_foto(img, rng, fundo_escuro, (1000, 1150), angulo=5,
                             luz=(0.42, 0.82), centro_luz=(0.75, 0.2), ruido_forca=0.09)
+    if cid == "t18":
+        papel = (242, 240, 234)
+        img, caixas = desenhar_ticket(t, cor_texto=(154, 154, 154), cor_papel=papel)
+        return desbotar(img, caixas, papel)
+    if cid == "t19":
+        return baixa_resolucao(img)
+    if cid == "t20":
+        return simular_foto(amassar(img, rng), rng, fundo_madeira, (1100, 1250), angulo=-3,
+                            deslocamento=[(70, 55), (-45, 15), (60, -35), (-55, 10)], luz=(0.72, 1.0))
     return img
 
 

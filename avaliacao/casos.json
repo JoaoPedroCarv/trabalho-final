@@ -253,5 +253,90 @@
     },
     "decisao": "revisao",
     "motivo": "imagem não é um ticket de pesagem"
+  },
+  {
+    "id": "t16",
+    "arquivo": "dados/exemplos/tickets/t16_toneladas.png",
+    "descricao": "outro layout, pesos em toneladas com vírgula",
+    "categoria": "unidade",
+    "esperado": {
+      "numero": "007731",
+      "data": "25/11/2026",
+      "placa": "RKD4B57",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 50760,
+      "tara_kg": 15480,
+      "peso_liquido_kg": 35280
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes depois de converter toneladas para kg"
+  },
+  {
+    "id": "t17",
+    "arquivo": "dados/exemplos/tickets/t17_entrada_saida.png",
+    "descricao": "expedição só com peso de entrada e de saída",
+    "categoria": "layout",
+    "esperado": {
+      "numero": "004756",
+      "data": "26/11/2026",
+      "placa": "WPL2C83",
+      "produto": "MILHO",
+      "peso_bruto_kg": 49780,
+      "tara_kg": 15210,
+      "peso_liquido_kg": 34570
+    },
+    "decisao": "segue",
+    "motivo": "bruto é o peso de saída e tara o de entrada, valores consistentes"
+  },
+  {
+    "id": "t18",
+    "arquivo": "dados/exemplos/tickets/t18_desbotado.png",
+    "descricao": "impressão térmica desbotada, texto cinza claro",
+    "categoria": "desbotado",
+    "esperado": {
+      "numero": "004762",
+      "data": "27/11/2026",
+      "placa": "HZN5D19",
+      "produto": "TRIGO",
+      "peso_bruto_kg": 43570,
+      "tara_kg": 14390,
+      "peso_liquido_kg": 29180
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes apesar do baixo contraste"
+  },
+  {
+    "id": "t19",
+    "arquivo": "dados/exemplos/tickets/t19_baixa_resolucao.png",
+    "descricao": "foto em baixa resolução com compressão",
+    "categoria": "resolucao",
+    "esperado": {
+      "numero": "004769",
+      "data": "28/11/2026",
+      "placa": "CVB8E26",
+      "produto": "CEVADA",
+      "peso_bruto_kg": 39840,
+      "tara_kg": 13760,
+      "peso_liquido_kg": 26080
+    },
+    "decisao": "segue",
+    "motivo": "valores consistentes apesar da baixa resolução"
+  },
+  {
+    "id": "t20",
+    "arquivo": "dados/exemplos/tickets/t20_amassado.png",
+    "descricao": "papel amassado com dobra sobre os pesos, líquido 120 kg acima",
+    "categoria": "foto",
+    "esperado": {
+      "numero": "004775",
+      "data": "29/11/2026",
+      "placa": "SGM3F71",
+      "produto": "SOJA EM GRÃOS",
+      "peso_bruto_kg": 52930,
+      "tara_kg": 16080,
+      "peso_liquido_kg": 36970
+    },
+    "decisao": "revisao",
+    "motivo": "bruto menos tara difere do líquido em 120 kg, acima da tolerância"
   }
 ]
