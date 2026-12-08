@@ -1,0 +1,32 @@
+Avaliando 20 casos · prompt extracao_ticket_v2 · modelo gemini-flash-latest
+
+  t01  campos 7/7  decisão segue   (ok)  18.5 s
+  t02  campos 7/7  decisão segue   (ok)  120.2 s
+  t03  campos 7/7  decisão segue   (ok)  15.7 s
+[gemini] erro APITimeoutError: passando para o próximo provedor
+  t04  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Request timed out.
+  t05  campos 7/7  decisão revisao (ok)  60.1 s
+  t06  campos 7/7  decisão segue   (ok)  35.7 s
+  t07  campos 7/7  decisão segue   (ok)  58.3 s
+  t08  campos 7/7  decisão revisao (ok)  181.4 s
+  t09  campos 7/7  decisão revisao (ok)  49.4 s
+  t10  campos 7/7  decisão segue   (ok)  49.7 s
+[gemini] resposta fora do esquema; pedindo correção (1/2)
+[gemini] erro 429: passando para o próximo provedor
+  t11  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t12  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t13  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t14  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t15  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t16  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t17  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+[gemini] erro 429: passando para o próximo provedor
+  t18  ERRO  RuntimeError: Nenhum provedor respondeu. Último erro: Error code: 429
+
+[exited with code 0]
